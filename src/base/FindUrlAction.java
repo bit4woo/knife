@@ -326,10 +326,11 @@ public static Proxy CurrentProxy;
 	 * @param inputQueue
 	 */
 	public static void doRequest(BlockingQueue<RequestTask> inputQueue, HashMap<String, String> headers) {
-		if (CurrentProxy == null) {
+		if (CurrentProxy == null || !CurrentProxy.isUsable()) {
 			CurrentProxy = Proxy.inputProxy();
 		}
-		if (CurrentProxy == null) {
+		if (CurrentProxy == null || !CurrentProxy.isUsable()) {
+			BurpExtender.getStderr().println("[knife] burp proxy not configured, requests are skipped");
 			return;
 		}
 
